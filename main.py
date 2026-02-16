@@ -112,12 +112,14 @@ def main(page: ft.Page): # main function that sets up the Flet user interface.
         stop_music() # stops the music playback when the stop button is clicked.
         status_text.value = "Status: STOPPED." # informs the user that the music has been stopped
         page.update() # updates the page to reflect the new status after stopping the music.
-
+ 
+ # creates a row of control buttons (PAUSE, RESUME, STOP) that allow the user to control the music playback. 
+ # Each button is linked to its respective function (on_pause, on_resume, on_stop) that handles the corresponding action when the button is clicked.
     controls_row = ft.Row(
         controls=[
             ft.ElevatedButton("PAUSE", on_click=on_pause),
-            ft.ElevatedButton("RESUME", on_click=on_resume),
-            ft.ElevatedButton("STOP", on_click=on_stop),
+            ft.ElevatedButton("RESUME", on_click=on_resume), # 
+            ft.ElevatedButton("STOP", on_click=on_stop), 
         ],
         alignment=ft.MainAxisAlignment.CENTER, # centers the control buttons horizontally within the row.
     )
